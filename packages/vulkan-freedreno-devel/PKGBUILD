@@ -1,7 +1,7 @@
 pkgname=vulkan-freedreno-devel
-pkgver=20261210.48059511
+pkgver=20261217.b4a7bf6e
 pkgrel=1
-_commit=4805951185faf2498eeecf883cea823704711e33
+_commit=b4a7bf6e0c33dc887e30539d4f25325fbdd97e28
 pkgdesc='Open-source Vulkan driver for Adreno GPUs (turnip) from mesa main, installed beside vulkan-freedreno and selectable per game with turnip-devel'
 arch=(aarch64)
 url='https://docs.mesa3d.org/drivers/freedreno.html'
