@@ -1,7 +1,7 @@
 pkgname=xenia-canary-git
-pkgver=20261206.47c5fe5d
+pkgver=20261218.c9e339cc
 pkgrel=1
-_commit=47c5fe5dc793e91ad6dc0f319a50705bae994b6b
+_commit=c9e339cc6eceb75d700b7f1a11a21d53c8c4a92c
 pkgdesc='Xbox 360 emulator, native aarch64 build of the canary_experimental branch (A64 CPU backend, Vulkan)'
 arch=(aarch64)
 url='https://github.com/xenia-canary/xenia-canary'
