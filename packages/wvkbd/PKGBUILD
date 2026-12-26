@@ -1,6 +1,6 @@
 pkgname=wvkbd
 pkgver=0.21.1
-pkgrel=1
+pkgrel=2
 pkgdesc='On-screen keyboard for wlroots (Finnish å/ä/ö in the latin layouts)'
 url='https://git.sr.ht/~proycon/wvkbd'
 arch=('aarch64')
