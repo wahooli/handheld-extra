@@ -16,10 +16,10 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  3 files changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
-index 5e03d15..19b347a 100644
+index d749714..c7a3595 100644
 --- a/src/freedreno/vulkan/tu_cmd_buffer.cc
 +++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
-@@ -551,6 +551,8 @@ tu_emit_cache_flush(struct tu_cmd_buffer *cmd_buffer)
+@@ -611,6 +611,8 @@ tu_emit_cache_flush(struct tu_cmd_buffer *cmd_buffer)
  {
     struct tu_cs *cs = &cmd_buffer->cs;
     struct tu_cache_state *cache = &cmd_buffer->state.cache;
@@ -28,7 +28,7 @@ index 5e03d15..19b347a 100644
     BITMASK_ENUM(tu_cmd_flush_bits) flushes = cache->flush_bits;
  
     tu6_emit_flushes<CHIP>(cmd_buffer, cs, cache);
-@@ -628,6 +630,9 @@ template <chip CHIP>
+@@ -688,6 +690,9 @@ template <chip CHIP>
  void
  tu_emit_cache_flush_renderpass(struct tu_cmd_buffer *cmd_buffer)
  {
@@ -39,10 +39,10 @@ index 5e03d15..19b347a 100644
         likely(!tu_env.debug))
        return;
 diff --git a/src/freedreno/vulkan/tu_device.h b/src/freedreno/vulkan/tu_device.h
-index cf48f0d..00dbc4b 100644
+index 0ef3a06..06da44f 100644
 --- a/src/freedreno/vulkan/tu_device.h
 +++ b/src/freedreno/vulkan/tu_device.h
-@@ -153,6 +153,7 @@ struct tu_physical_device
+@@ -148,6 +148,7 @@ struct tu_physical_device
     struct fdl_ubwc_config ubwc_config;
  
     bool has_preemption;
@@ -51,12 +51,12 @@ index cf48f0d..00dbc4b 100644
     bool expose_double_threadsize;
  
 diff --git a/src/freedreno/vulkan/tu_knl_drm_msm.cc b/src/freedreno/vulkan/tu_knl_drm_msm.cc
-index 6e35dff..90040cf 100644
+index 6b90888..c23061c 100644
 --- a/src/freedreno/vulkan/tu_knl_drm_msm.cc
 +++ b/src/freedreno/vulkan/tu_knl_drm_msm.cc
-@@ -1404,8 +1404,15 @@ tu_knl_drm_msm_load(struct tu_instance *instance,
-    device->has_raytracing = tu_drm_get_param_or(fd, MSM_PARAM_RAYTRACING, &val, false);
+@@ -1411,8 +1411,15 @@ tu_knl_drm_msm_load(struct tu_instance *instance,
     device->has_sparse_prr = tu_drm_get_param_or(fd, MSM_PARAM_HAS_PRR, &val, false);
+    device->has_gpu_timestamp = true;
  
 -   device->has_preemption = os_get_option("TU_ALLOW_PREEMPT") &&
 -                            msm_common_has_preemption(device->local_fd, device->submitqueue_priority_count / 2);
@@ -73,5 +73,5 @@ index 6e35dff..90040cf 100644
     device->is_perf_cntr_selectable = true;
  
 -- 
-2.56.0
+2.98.0
 

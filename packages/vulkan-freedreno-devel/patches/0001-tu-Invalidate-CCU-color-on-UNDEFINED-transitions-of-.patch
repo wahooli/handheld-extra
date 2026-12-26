@@ -12,10 +12,10 @@ not drop them. Request a CCU color invalidate there for UBWC images.
  1 file changed, 2 insertions(+)
 
 diff --git a/src/freedreno/vulkan/tu_cmd_buffer.cc b/src/freedreno/vulkan/tu_cmd_buffer.cc
-index ccff3ea..5e03d15 100644
+index febf0fa..d749714 100644
 --- a/src/freedreno/vulkan/tu_cmd_buffer.cc
 +++ b/src/freedreno/vulkan/tu_cmd_buffer.cc
-@@ -10604,6 +10604,8 @@ tu_barrier(struct tu_cmd_buffer *cmd,
+@@ -10915,6 +10915,8 @@ tu_barrier(struct tu_cmd_buffer *cmd,
                 src_flags |= TU_ACCESS_CCU_DEPTH_INCOHERENT_WRITE;
              } else {
                 src_flags |= TU_ACCESS_CCU_COLOR_INCOHERENT_WRITE;
@@ -25,5 +25,5 @@ index ccff3ea..5e03d15 100644
           }
           VkPipelineStageFlags2 sanitized_src_stage =
 -- 
-2.56.0
+2.98.0
 

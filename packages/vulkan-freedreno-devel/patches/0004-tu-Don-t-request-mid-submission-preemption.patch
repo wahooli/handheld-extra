@@ -13,12 +13,12 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/src/freedreno/vulkan/tu_knl_drm_msm.cc b/src/freedreno/vulkan/tu_knl_drm_msm.cc
-index 2f4bcf1..6e35dff 100644
+index 2a58887..6b90888 100644
 --- a/src/freedreno/vulkan/tu_knl_drm_msm.cc
 +++ b/src/freedreno/vulkan/tu_knl_drm_msm.cc
-@@ -1404,7 +1404,8 @@ tu_knl_drm_msm_load(struct tu_instance *instance,
-    device->has_raytracing = tu_drm_get_param_or(fd, MSM_PARAM_RAYTRACING, &val, false);
+@@ -1411,7 +1411,8 @@ tu_knl_drm_msm_load(struct tu_instance *instance,
     device->has_sparse_prr = tu_drm_get_param_or(fd, MSM_PARAM_HAS_PRR, &val, false);
+    device->has_gpu_timestamp = true;
  
 -   device->has_preemption = msm_common_has_preemption(device->local_fd, device->submitqueue_priority_count / 2);
 +   device->has_preemption = os_get_option("TU_ALLOW_PREEMPT") &&
@@ -27,5 +27,5 @@ index 2f4bcf1..6e35dff 100644
     device->is_perf_cntr_selectable = true;
  
 -- 
-2.56.0
+2.98.0
 

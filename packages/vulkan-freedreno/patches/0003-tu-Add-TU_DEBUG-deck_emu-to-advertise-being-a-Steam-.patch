@@ -1,7 +1,7 @@
-From 30d54b1083cc5c293a6869f6751cc5056401dc75 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Waltteri Hooli <1420194+wahooli@users.noreply.github.com>
 Date: Mon, 21 Sep 2026 17:41:09 +0300
-Subject: [PATCH 4/4] tu: Add TU_DEBUG=deck_emu to advertise being a Steam Deck
+Subject: [PATCH 3/5] tu: Add TU_DEBUG=deck_emu to advertise being a Steam Deck
 
 With TU_DEBUG=deck_emu the device reports the Steam Deck's vendor, device,
 name and driver ID.
@@ -14,10 +14,10 @@ Origin: https://github.com/whitebelyash/mesa-unified branch turnip/gen8, "tu: Ad
  3 files changed, 18 insertions(+)
 
 diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
-index e8ef940..a774314 100644
+index 0f00916..c547b9e 100644
 --- a/src/freedreno/vulkan/tu_device.cc
 +++ b/src/freedreno/vulkan/tu_device.cc
-@@ -981,6 +981,12 @@ tu_get_physical_device_properties_1_2(struct tu_physical_device *pdevice,
+@@ -1028,6 +1028,12 @@ tu_get_physical_device_properties_1_2(struct tu_physical_device *pdevice,
     memset(p->driverName, 0, sizeof(p->driverName));
     snprintf(p->driverName, VK_MAX_DRIVER_NAME_SIZE,
              "turnip Mesa driver");
@@ -30,7 +30,7 @@ index e8ef940..a774314 100644
     memset(p->driverInfo, 0, sizeof(p->driverInfo));
     snprintf(p->driverInfo, VK_MAX_DRIVER_INFO_SIZE,
              "Mesa " PACKAGE_VERSION MESA_GIT_SHA1);
-@@ -1304,6 +1310,11 @@ tu_get_properties(struct tu_physical_device *pdevice,
+@@ -1333,6 +1339,11 @@ tu_get_properties(struct tu_physical_device *pdevice,
     props->deviceID = pdevice->dev_id.chip_id;
     props->deviceType = VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU;
  
@@ -42,7 +42,7 @@ index e8ef940..a774314 100644
     /* Vulkan 1.4 */
     props->dynamicRenderingLocalReadDepthStencilAttachments = true;
     props->dynamicRenderingLocalReadMultisampledAttachments = true;
-@@ -1318,6 +1329,11 @@ tu_get_properties(struct tu_physical_device *pdevice,
+@@ -1347,6 +1358,11 @@ tu_get_properties(struct tu_physical_device *pdevice,
     snprintf(props->deviceName, sizeof(props->deviceName), "%s",
              (strlen(pdevice->instance->drirc.debug.force_vk_devicename) > 0) ?
              pdevice->instance->drirc.debug.force_vk_devicename : pdevice->name);
@@ -55,26 +55,29 @@ index e8ef940..a774314 100644
  
     tu_get_physical_device_properties_1_1(pdevice, props);
 diff --git a/src/freedreno/vulkan/tu_util.cc b/src/freedreno/vulkan/tu_util.cc
-index cfc03d6..832466c 100644
+index 76e4f4a..6f437a4 100644
 --- a/src/freedreno/vulkan/tu_util.cc
 +++ b/src/freedreno/vulkan/tu_util.cc
 @@ -57,6 +57,7 @@ static const struct debug_control tu_debug_options[] = {
-    { "nocb", TU_DEBUG_NO_CONCURRENT_BINNING },
     { "forcecb", TU_DEBUG_FORCE_CONCURRENT_BINNING },
     { "computeroundrobin", TU_DEBUG_COMPUTE_ROUND_ROBIN },
+    { "gmem_warmup", TU_DEBUG_GMEM_WARMUP },
 +   { "deck_emu", TU_DEBUG_DECK_EMU },
     { NULL, 0 }
  };
  
 diff --git a/src/freedreno/vulkan/tu_util.h b/src/freedreno/vulkan/tu_util.h
-index f73c1f9..9882c03 100644
+index c212db4..5a646bc 100644
 --- a/src/freedreno/vulkan/tu_util.h
 +++ b/src/freedreno/vulkan/tu_util.h
 @@ -75,6 +75,7 @@ enum tu_debug_flags : uint64_t
-    TU_DEBUG_NO_CONCURRENT_BINNING    = BITFIELD64_BIT(35),
     TU_DEBUG_FORCE_CONCURRENT_BINNING = BITFIELD64_BIT(36),
     TU_DEBUG_COMPUTE_ROUND_ROBIN      = BITFIELD64_BIT(37),
-+   TU_DEBUG_DECK_EMU                 = BITFIELD64_BIT(38),
+    TU_DEBUG_GMEM_WARMUP              = BITFIELD64_BIT(38),
++   TU_DEBUG_DECK_EMU                 = BITFIELD64_BIT(39),
  };
  
  struct tu_env {
+-- 
+2.98.0
+

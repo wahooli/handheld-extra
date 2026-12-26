@@ -14,10 +14,10 @@ Origin: https://github.com/whitebelyash/mesa-unified branch turnip/gen8, "tu: Ad
  3 files changed, 18 insertions(+)
 
 diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
-index c317ed1..c869c43 100644
+index d735338..f13815b 100644
 --- a/src/freedreno/vulkan/tu_device.cc
 +++ b/src/freedreno/vulkan/tu_device.cc
-@@ -1016,6 +1016,12 @@ tu_get_physical_device_properties_1_2(struct tu_physical_device *pdevice,
+@@ -1027,6 +1027,12 @@ tu_get_physical_device_properties_1_2(struct tu_physical_device *pdevice,
     memset(p->driverName, 0, sizeof(p->driverName));
     snprintf(p->driverName, VK_MAX_DRIVER_NAME_SIZE,
              "turnip Mesa driver");
@@ -30,7 +30,7 @@ index c317ed1..c869c43 100644
     memset(p->driverInfo, 0, sizeof(p->driverInfo));
     snprintf(p->driverInfo, VK_MAX_DRIVER_INFO_SIZE,
              "Mesa " PACKAGE_VERSION MESA_GIT_SHA1);
-@@ -1321,6 +1327,11 @@ tu_get_properties(struct tu_physical_device *pdevice,
+@@ -1338,6 +1344,11 @@ tu_get_properties(struct tu_physical_device *pdevice,
     props->deviceID = pdevice->dev_id.chip_id;
     props->deviceType = VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU;
  
@@ -42,7 +42,7 @@ index c317ed1..c869c43 100644
     /* Vulkan 1.4 */
     props->dynamicRenderingLocalReadDepthStencilAttachments = true;
     props->dynamicRenderingLocalReadMultisampledAttachments = true;
-@@ -1335,6 +1346,11 @@ tu_get_properties(struct tu_physical_device *pdevice,
+@@ -1352,6 +1363,11 @@ tu_get_properties(struct tu_physical_device *pdevice,
     snprintf(props->deviceName, sizeof(props->deviceName), "%s",
              (strlen(pdevice->instance->drirc.debug.force_vk_devicename) > 0) ?
              pdevice->instance->drirc.debug.force_vk_devicename : pdevice->name);
@@ -55,7 +55,7 @@ index c317ed1..c869c43 100644
  
     tu_get_physical_device_properties_1_1(pdevice, props);
 diff --git a/src/freedreno/vulkan/tu_util.cc b/src/freedreno/vulkan/tu_util.cc
-index 76e4f4a..6f437a4 100644
+index aa11946..d539158 100644
 --- a/src/freedreno/vulkan/tu_util.cc
 +++ b/src/freedreno/vulkan/tu_util.cc
 @@ -57,6 +57,7 @@ static const struct debug_control tu_debug_options[] = {
@@ -79,5 +79,5 @@ index c212db4..5a646bc 100644
  
  struct tu_env {
 -- 
-2.56.0
+2.98.0
 

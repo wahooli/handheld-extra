@@ -18,26 +18,7 @@ options=(!lto)
 source=("https://archive.mesa3d.org/mesa-${_pkgver}.tar.xz")
 sha256sums=(SKIP)
 
-_upstream_patches=(
-  0001-tu-Don-t-truncate-subdraw-size.patch
-  0002-tu-Propagate-vp-state-for-binInfo.patch
-  0003-freedreno-Add-chip-support-for-a722.patch
-  0004-tu-Don-t-write-LRZ-direction-when-not-writing-LRZ.patch
-  0005-freedreno-Add-chip-id-support-for-A830v1.patch
-  0006-tu-Disable-LRZ-for-depth-resolve-targets.patch
-  0007-tu-Workaround-32B-rollover-bug-in-GPU-firmware.patch
-  0008-tu-Fix-inline-uniform-update-offset.patch
-  0009-turnip-add-drirc-option-for-DEVICE_LOCAL-only-memory.patch
-  0010-turnip-enable-DEVICE_LOCAL-only-memory-type-for-RDR2.patch
-  0011-nir-Add-an-access-index-to-bindless-resource-ir3.patch
-  0012-freedreno-Mark-SSBO-UBO-loads-and-descriptors-as.patch
-  0013-tu-Keep-track-of-PARTIALLY-BOUND-BIT-in-descriptor-s.patch
-  0014-tu-Correctly-set-speculatability.patch
-  0015-ir3-Mark-driver-UBO-loads-as-speculatable.patch
-  0016-ir3-opt-preamble-Consider-speculatability-correctly.patch
-  0017-ir3-Consider-speculability-when-lowering-UBOs-to-con.patch
-  0018-ir3-Don-t-use-early-preamble-when-the-preamble-is-no.patch
-)
+_upstream_patches=()
 
 _patches=(
   0001-tu-Invalidate-CCU-color-on-UNDEFINED-transitions-of-.patch
@@ -152,8 +133,6 @@ check() {
     && { echo "::  the -perf variant is identical to the default; patches/perf/ did not land"; return 1; }
   grep -q -a 'deck_emu' "${a}" \
     || { echo "::  TU_DEBUG=deck_emu is missing from the driver"; return 1; }
-  grep -q -a 'tu_expose_device_local_only_memory_type' "${a}" \
-    || { echo "::  the upstream backports did not make it into the driver"; return 1; }
 }
 
 _check_ldconfig() {

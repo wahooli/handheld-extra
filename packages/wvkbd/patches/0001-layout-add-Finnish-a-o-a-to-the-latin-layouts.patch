@@ -107,7 +107,7 @@ new layer, not folded into the default latin layouts.
    {"p", "P", 1.0, Code, KEY_P, &layouts[ComposeP]},
 +  {"å", "Å", 1.0, Copy, 0x00E5, 0, 0x00C5},
    {"", "", 0.5, Pad, .scheme = 1},
-   {"Tab", "Tab", 1.0, Code, KEY_TAB, .scheme = 1},
+   {"Tab", "Ins", 1.0, Code, KEY_TAB, .shift_code = KEY_INSERT, .scheme = 1},
    {"", "", 0.0, EndRow},
 
    {"↑", "↑", 0.75, Code, KEY_UP, .scheme = 1},
