@@ -1,5 +1,5 @@
 pkgname=gamescope
-pkgver=20261226.bfa07c9e
+pkgver=20261227.3d5e9249
 pkgrel=1
 pkgdesc='SteamOS session compositing window manager (OGC fork + armada handheld patches)'
 arch=(aarch64)
