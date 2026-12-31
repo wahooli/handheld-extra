@@ -9,6 +9,8 @@
 #     stock ABL, a ROCKNIX ABL or anything unrecognised is left alone, and so is
 #     an OpenABL newer than the package's. Both slots are checked before either
 #     is written;
+#   * only when /boot has something this OpenABL can start. 1.3 dropped /KERNEL
+#     and left an Odin 3 with nothing to boot (2026-12-31);
 #   * abl_a first, then abl_b, each synced and read back before the next.
 #
 # After armada's armada-abl-update, which does the same for ROCKNIX's ABL.
@@ -22,6 +24,7 @@ DIR="${OPENABL_DIR:-/usr/lib/openabl}"
 COMPATIBLE="${OPENABL_COMPATIBLE:-/sys/firmware/devicetree/base/compatible}"
 ABL_A="${OPENABL_ABL_A:-/dev/disk/by-partlabel/abl_a}"
 ABL_B="${OPENABL_ABL_B:-/dev/disk/by-partlabel/abl_b}"
+BOOT="${OPENABL_BOOT:-/boot}"
 LOCK="${OPENABL_LOCK:-/run/openabl-update.lock}"
 PAYLOAD="${DIR}/abl_signed-${SOC}.elf"
 CATALOG="${DIR}/releases.tsv"
@@ -49,6 +52,20 @@ identify() {
     while read -r version size hash; do
         [ "$(prefix_hash "$1" "${size}")" = "${hash}" ] && { echo "${version}"; return 0; }
     done < <(grep -v '^#' "${CATALOG}")
+}
+
+# Whether /boot holds a boot entry, unified kernel or default EFI file.
+bootable() {
+    local f kernel
+    for f in "${BOOT}"/loader/entries/*.conf; do
+        [ -f "${f}" ] || continue
+        kernel=$(sed -n 's/^linux[[:space:]]*//p' "${f}" | head -1)
+        [ -n "${kernel}" ] && [ -s "${BOOT}/${kernel#/}" ] && return 0
+    done
+    for f in "${BOOT}"/EFI/Linux/*.efi "${BOOT}"/EFI/BOOT/BOOTAA64.EFI; do
+        [ -s "${f}" ] && return 0
+    done
+    return 1
 }
 
 part_size() { if [ -b "$1" ]; then blockdev --getsize64 "$1"; else stat -c %s "$1"; fi; }
@@ -85,6 +102,7 @@ if [ ${#stale[@]} -eq 0 ]; then
     log "OpenABL ${target} is already on abl_a and abl_b"
     exit 0
 fi
+bootable || die "${BOOT} has no boot entry OpenABL ${target} could start; not updating. Add one, then run openabl-update"
 [ "${check}" = 0 ] || exit 0
 
 exec 9>"${LOCK}"

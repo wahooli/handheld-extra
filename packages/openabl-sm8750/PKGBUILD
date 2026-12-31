@@ -1,6 +1,6 @@
 pkgname=openabl-sm8750
 pkgver=1.4
-pkgrel=1
+pkgrel=2
 pkgdesc='OpenABL bootloader for SM8750 (AYN Odin 3), kept current on abl_a/abl_b'
 arch=(aarch64)
 url='https://github.com/OpenHandheldCollective/OpenABL'
@@ -18,7 +18,7 @@ sha256sums=(SKIP SKIP SKIP SKIP)
 # OpenABL is flashed once from Android (the image's p1 openabl/ folder); after
 # that, upgrading this package rewrites abl_a and abl_b in place. openabl-update
 # only writes over an older OpenABL it recognises by hash, never over a stock or
-# ROCKNIX ABL. To stay on the installed version, add IgnorePkg = openabl-sm8750.
+# ROCKNIX ABL, and only while /boot has an entry it can start. To stay on the installed version, add IgnorePkg = openabl-sm8750.
 # Source: ${url}/releases (openabl-v<ver>-source.tar.xz).
 
 build() {

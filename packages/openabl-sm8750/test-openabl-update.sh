@@ -23,12 +23,16 @@ cp "${t}/1.1" "${t}/lib/abl_signed-SM8750.elf"
 } > "${t}/lib/releases.tsv"
 printf 'ayn,odin3\0qcom,sm8750\0' > "${t}/compatible"
 
+mkdir -p "${t}/boot/loader/entries" "${t}/boot/linux/1"
+echo kernel > "${t}/boot/linux/1/Image"
+printf 'title x\nlinux /linux/1/Image\n' > "${t}/boot/loader/entries/1.conf"
+
 slots() {  # slots <abl_a content> <abl_b content>: 64 KiB partitions
     head -c 65536 /dev/zero > "${t}/abl_a"; dd if="${t}/$1" of="${t}/abl_a" conv=notrunc status=none
     head -c 65536 /dev/zero > "${t}/abl_b"; dd if="${t}/$2" of="${t}/abl_b" conv=notrunc status=none
 }
 run() {
-    OPENABL_DIR="${t}/lib" OPENABL_COMPATIBLE="${t}/compatible" OPENABL_LOCK="${t}/lock" \
+    OPENABL_DIR="${t}/lib" OPENABL_COMPATIBLE="${t}/compatible" OPENABL_LOCK="${t}/lock" OPENABL_BOOT="${t}/boot" \
         OPENABL_ABL_A="${t}/abl_a" OPENABL_ABL_B="${t}/abl_b" OPENABL_ALLOW_FILES=1 \
         "${updater}" "$@" > "${t}/out" 2>&1
     echo $?
@@ -48,6 +52,16 @@ grep -q "already" "${t}/out" && ok "a second run has nothing to do" || bad "a se
 slots 1.1 1.0
 run > /dev/null
 expect "$(holds a 1.1)/$(holds b 1.1)" 1.1/1.1 "one stale slot is brought up to date"
+
+slots 1.0 1.0
+mv "${t}/boot/linux/1/Image" "${t}/Image"
+expect "$(run)" 1 "an entry whose kernel is missing stops the update"
+expect "$(holds a 1.0)/$(holds b 1.0)" 1.0/1.0 "and neither slot is touched"
+rm "${t}/boot/loader/entries/1.conf"
+touch "${t}/boot/KERNEL"
+expect "$(run --check)" 1 "/KERNEL alone stops it too, and --check says so"
+mkdir -p "${t}/boot/EFI/BOOT"; cp "${t}/Image" "${t}/boot/EFI/BOOT/BOOTAA64.EFI"
+expect "$(run)" 0 "a default EFI file is enough"
 
 slots stock 1.0
 expect "$(run)" 1 "a stock ABL is refused"

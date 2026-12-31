@@ -100,6 +100,13 @@ jobs:
           BRANCH: ${{ github.ref_name }}
         run: gh workflow run build.yml --ref "${BRANCH}"
 
+      - name: Announce the bumps worth reading about
+        if: ${{ !cancelled() && steps.commit.outputs.oid != '' && steps.poll.outputs.bumped != '0' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUMPED: ${{ steps.poll.outputs.bumped_list }}
+        run: ./scripts/announce-bumps.sh
+
       - name: Summary
         if: ${{ !cancelled() }}
         run: |
