@@ -1,7 +1,7 @@
 pkgname=decky-loader
 pkgver=4.0.1rc1
 _tag=v4.0.1-pre1
-pkgrel=1
+pkgrel=2
 pkgdesc='Plugin loader for the Steam Deck UI (native aarch64 build)'
 arch=(aarch64)
 url=https://github.com/SteamDeckHomebrew/decky-loader
@@ -47,7 +47,8 @@ build() {
   python3 -m pip install .
   python3 -m pip install pyinstaller
 
-  pyinstaller pyinstaller.spec
+  # Unset, DECKY_PR is baked in as None and the loader dies before main().
+  DECKY_PR="" DECKY_BRANCH="${_tag}" pyinstaller pyinstaller.spec
   popd > /dev/null
 
   local _machine
@@ -55,6 +56,17 @@ build() {
   msg2 "built for ${_machine} (expect 0xb7 = aarch64)"
   [ "${_machine}" = "0xb7" ] \
     || { echo "PKGBUILD: PluginLoader is not aarch64 (${_machine})" >&2; return 1; }
+}
+
+# It has to start: a loader that crashes at launch still builds and packages fine.
+check() {
+  local _home="${srcdir}/smoke/homebrew" _log="${srcdir}/smoke.log"
+  mkdir -p "${_home}"/{services,plugins,settings,logs}
+  cd "${_home}/services"
+  HOME="${srcdir}/smoke" UNPRIVILEGED_PATH="${_home}" PRIVILEGED_PATH="${_home}" \
+    timeout 20 "${srcdir}/${_srcdir}/backend/dist/PluginLoader" > "${_log}" 2>&1 || true
+  grep -qF "Starting Decky version ${_tag}" "${_log}" \
+    || { cat "${_log}" >&2; echo "PKGBUILD: PluginLoader did not start as ${_tag}" >&2; return 1; }
 }
 
 package() {
