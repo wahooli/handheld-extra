@@ -1,7 +1,7 @@
 pkgname=decky-loader
-pkgver=4.0.1rc1
-_tag=v4.0.1-pre1
-pkgrel=2
+pkgver=4.0.2rc1
+_tag=v4.0.2-pre1
+pkgrel=1
 pkgdesc='Plugin loader for the Steam Deck UI (native aarch64 build)'
 arch=(aarch64)
 url=https://github.com/SteamDeckHomebrew/decky-loader
